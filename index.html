@@ -258,7 +258,7 @@
 <script>
   /* ---- Cloud connection: fill these after running supabase-setup.sql ---- */
   const SUPABASE_URL = 'https://lovnytfmufcvygubdfrg.supabase.co';
-  const SUPABASE_ANON_KEY = '';  // "anon public" key
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxvdm55dGZtdWZjdnlndWJkZnJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODEwOTcsImV4cCI6MjExMTM1NzA5N30.OtVsBWLPrNVrE2x3MpWpIsqBkzPMGJF4PLg0bagFS7k';
   const sb = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
   const cloud = !!sb;            // false = demo mode (saves in this browser only)
   const authPwd = p => p + '#kumarify';              // pads short passwords like 1234 for the auth service
@@ -408,12 +408,20 @@
     msg.textContent = t('Logging in…', 'உள்நுழைகிறது…');
     let { data, error } = await sb.auth.signInWithPassword({ email: emailFor(phone), password: authPwd(pwd) });
     if (error) {
+      if (/not confirmed/i.test(error.message)) {
+        msg.textContent = t('This account is waiting for email confirmation. In Supabase, open Authentication > Users and delete this user (or confirm it), then try again.', 'இந்த கணக்கு மின்னஞ்சல் உறுதிப்படுத்தலுக்காகக் காத்திருக்கிறது. Supabase > Authentication > Users-ல் இந்த user-ஐ நீக்கி மீண்டும் முயலுங்கள்.');
+        return;
+      }
       if (pwd !== TEMP_PWD) { msg.textContent = t('Wrong password. (New vendors: use 1234)', 'தவறான கடவுச்சொல். (புதியவர்கள்: 1234)'); return; }
       const r = await sb.auth.signUp({ email: emailFor(phone), password: authPwd(pwd), options: { data: { temp_pwd: true } } });
-      if (r.error || !r.data.session) {
-        msg.textContent = (r.error && /registered/i.test(r.error.message))
+      if (r.error) {
+        msg.textContent = /registered/i.test(r.error.message)
           ? t('Wrong password.', 'தவறான கடவுச்சொல்.')
-          : t('Could not create the account. Check the Supabase setup.', 'கணக்கை உருவாக்க முடியவில்லை. Supabase அமைப்பைச் சரிபார்க்கவும்.');
+          : t('Could not create the account: ', 'கணக்கை உருவாக்க முடியவில்லை: ') + r.error.message;
+        return;
+      }
+      if (!r.data.session) {
+        msg.textContent = t('Account created but email confirmation is still ON. In Supabase turn OFF Authentication > Sign In / Providers > Email > Confirm email, delete this user under Authentication > Users, then try again.', 'கணக்கு உருவானது ஆனால் Confirm email இன்னும் ON. Supabase-ல் அதை OFF செய்து, Authentication > Users-ல் இந்த user-ஐ நீக்கி மீண்டும் முயலுங்கள்.');
         return;
       }
       data = r.data;
