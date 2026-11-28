@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumarify Vendor Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12172B; --gold:#C79A3D; --gold-light:#E8CD87;
+    --kumkum:#8E2436; --kumkum-deep:#6B1727;
+    --cream:#FBF6E9; --cream-2:#F3EAD1; --paper:#FFFDF6;
+  }
+  html{ scroll-behavior:smooth; }
+  *{ box-sizing:border-box; }
+  body{ font-family:'Manrope','Noto Sans Tamil',sans-serif; background:var(--paper); color:var(--ink); }
+  .font-display{ font-family:'Fraunces','Noto Sans Tamil',serif; }
+  .eyebrow{ letter-spacing:.22em; text-transform:uppercase; font-size:11px; font-weight:700; }
+
+  .thoranam-strip{
+    height:34px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='34'><line x1='0' y1='3' x2='30' y2='3' stroke='%236B4A2E' stroke-width='1.6'/><path d='M15 3 C9 10 9 21 15 28 C21 21 21 10 15 3 Z' fill='%233F7D42'/><path d='M15 3 C15 12 15 20 15 28' stroke='%232C5C2E' stroke-width='1' fill='none'/><circle cx='0' cy='3' r='1.8' fill='%23C79A3D'/></svg>");
+    background-repeat:repeat-x; background-size:30px 34px; background-position:top center;
+  }
+  .partylights-strip{
+    height:34px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='34'><path d='M0,5 Q15,24 30,5 Q45,24 60,5 Q75,24 90,5 Q105,24 120,5' stroke='%23413226' stroke-width='1.6' fill='none'/><circle cx='15' cy='21' r='3.4' fill='%23E63946'/><circle cx='45' cy='21' r='3.4' fill='%23F4C430'/><circle cx='75' cy='21' r='3.4' fill='%232A9D63'/><circle cx='105' cy='21' r='3.4' fill='%233B82C4'/></svg>");
+    background-repeat:repeat-x; background-size:120px 34px; background-position:top center;
+  }
+
+  .sec{ background:var(--cream); border-radius:18px; padding:20px; margin-bottom:16px; }
+  .sec h2{ font-family:'Fraunces','Noto Sans Tamil',serif; font-size:18px; font-weight:600; margin-bottom:14px; }
+  .lbl{ display:block; font-size:12px; font-weight:700; margin-bottom:5px; }
+  .req::after{ content:" *"; color:var(--kumkum); }
+  .inp{
+    width:100%; background:#fff; color:var(--ink); border-radius:12px;
+    padding:10px 12px; font-size:14px; font-weight:500;
+    box-shadow:inset 0 0 0 1px #E3D8B8; outline:none;
+  }
+  .inp:focus{ box-shadow:inset 0 0 0 2px var(--kumkum); }
+  .inp:disabled{ background:#F1ECDD; color:#8a8471; }
+  textarea.inp{ resize:vertical; min-height:84px; }
+  .chip{ display:flex; align-items:center; gap:8px; background:var(--paper); border-radius:10px; padding:8px 10px; font-size:13px; font-weight:600; cursor:pointer; }
+  .chip input{ accent-color:var(--kumkum); width:16px; height:16px; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; font-weight:700; font-size:13px; border-radius:12px; padding:10px 18px; transition:opacity .2s; cursor:pointer; }
+  .btn:hover{ opacity:.9; }
+  .btn-primary{ background:var(--kumkum); color:#fff; }
+  .btn-ghost{ background:var(--paper); color:var(--ink); box-shadow:inset 0 0 0 1px #E3D8B8; }
+  .plus{
+    width:44px; height:44px; border-radius:9999px; background:var(--kumkum); color:#fff;
+    font-size:26px; line-height:1; font-weight:700; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 10px rgba(142,36,54,.35); cursor:pointer; transition:transform .2s;
+  }
+  .plus:hover{ transform:scale(1.07); }
+  .thumb{ position:relative; border-radius:12px; overflow:hidden; background:var(--paper); }
+  .thumb img{ width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+  .x{ position:absolute; top:6px; right:6px; width:26px; height:26px; border-radius:9999px; background:rgba(18,23,43,.78); color:#fff; font-size:12px; font-weight:700; }
+  .drop{ display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer; background:var(--cream-2); color:var(--kumkum); font-size:11px; font-weight:700; border-radius:12px; overflow:hidden; }
+  .prow{ background:var(--paper); border-radius:14px; padding:12px; }
+  .hidden-x{ display:none !important; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--kumkum); outline-offset:2px; }
+</style>
+</head>
+<body class="antialiased">
+
+  <div class="thoranam-strip" style="background-color:var(--cream);"></div>
+
+  <!-- Header -->
+  <header style="background:var(--ink);">
+    <div class="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 1.5 L14.5 5.5 H9.5 Z" fill="#C79A3D"/><path d="M8 5.5 H16 L17.3 8.3 H6.7 Z" fill="#C79A3D"/>
+          <path d="M6 8.3 H18 L19.2 11 H4.8 Z" fill="#C79A3D"/><rect x="4.3" y="11" width="15.4" height="9.5" fill="#C79A3D"/>
+          <rect x="7.5" y="14.3" width="3" height="6.2" fill="#12172B"/><rect x="13.5" y="14.3" width="3" height="6.2" fill="#12172B"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-display text-xl sm:text-2xl font-semibold" style="color:var(--cream);">Kumarify<span style="color:var(--gold);">.in</span></div>
+          <div class="eyebrow" style="color:var(--gold-light); font-size:9px;" data-en="Vendor Portal" data-ta="வெண்டர் போர்டல்">Vendor Portal</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="logoutBtn" onclick="logout()" class="hidden-x px-4 py-2 rounded-full font-bold text-sm" style="background:rgba(199,154,61,.14); color:var(--gold-light);" data-en="Logout" data-ta="வெளியேறு">Logout</button>
+        <button id="langBtn" onclick="toggleLang()" class="px-4 py-2 rounded-full font-bold text-sm" style="background:rgba(199,154,61,.14); color:var(--gold-light);">தமிழ் / EN</button>
+      </div>
+    </div>
+    <div class="partylights-strip" style="background-color:var(--ink);"></div>
+  </header>
+
+  <!-- ================= LOGIN ================= -->
+  <main id="loginView" class="px-4 py-12">
+    <div class="max-w-md mx-auto sec" style="padding:28px;">
+      <div class="text-center mb-6">
+        <div class="eyebrow mb-1" style="color:var(--kumkum); font-size:10px;" data-en="Vendor Login" data-ta="வெண்டர் உள்நுழைவு">Vendor Login</div>
+        <h1 class="font-display text-2xl font-semibold" data-en="Welcome, vendor" data-ta="வரவேற்கிறோம்">Welcome, vendor</h1>
+        <p class="text-xs mt-2" style="color:#6b6450;" data-en="Log in to add or update your business details on Kumarify." data-ta="உங்கள் தொழில் விவரங்களைச் சேர்க்க / புதுப்பிக்க உள்நுழையுங்கள்.">Log in to add or update your business details on Kumarify.</p>
+      </div>
+
+      <label class="lbl" data-en="Mobile number" data-ta="மொபைல் எண்">Mobile number</label>
+      <input id="loginPhone" type="tel" inputmode="numeric" maxlength="10" class="inp mb-3" data-phen="10-digit mobile number" data-phta="10 இலக்க மொபைல் எண்" placeholder="10-digit mobile number">
+
+      <label class="lbl" data-en="Password" data-ta="கடவுச்சொல்">Password</label>
+      <input id="loginPwd" type="password" class="inp mb-2" onkeydown="if(event.key==='Enter')login()">
+
+      <div id="loginMsg" class="text-xs font-bold mb-3" style="color:var(--kumkum); min-height:16px;"></div>
+      <button onclick="login()" class="btn btn-primary w-full" data-en="Login" data-ta="உள்நுழை">Login</button>
+
+      <p class="text-[11px] mt-4 text-center" style="color:#6b6450;" data-en="First time? Use the temporary password 1234, then change it after login." data-ta="முதல் முறையா? தற்காலிக கடவுச்சொல் 1234 பயன்படுத்தி, உள்நுழைந்த பின் மாற்றவும்.">First time? Use the temporary password 1234, then change it after login.</p>
+    </div>
+  </main>
+
+  <!-- ================= PORTAL ================= -->
+  <main id="portalView" class="hidden-x px-4 py-8">
+    <div class="max-w-3xl mx-auto">
+
+      <div id="liveBanner" class="hidden-x rounded-2xl px-4 py-3 mb-5 text-xs font-bold" style="background:#DCFCE7; color:#166534;" data-en="Live: when you press Save, your listing is published on Kumarify." data-ta="நேரலை: Save அழுத்தியவுடன் உங்கள் பட்டியல் Kumarify-ல் வெளியிடப்படும்.">Live: when you press Save, your listing is published on Kumarify.</div>
+      <div id="demoBanner" class="rounded-2xl px-4 py-3 mb-5 text-xs font-bold" style="background:#FFF3D1; color:#6B4E00;" data-en="Demo mode: your details are saved in this browser only. Use “Download JSON” to send them to Kumarify." data-ta="டெமோ முறை: விவரங்கள் இந்த பிரவுசரில் மட்டுமே சேமிக்கப்படும். Kumarify-க்கு அனுப்ப “Download JSON” பயன்படுத்தவும்.">
+        Demo mode: your details are saved in this browser only. Use “Download JSON” to send them to Kumarify.
+      </div>
+      <div id="tempPwdNote" class="hidden-x rounded-2xl px-4 py-3 mb-5 text-xs font-bold" style="background:#FDE6E9; color:var(--kumkum-deep);" data-en="You are using the temporary password (1234). Please change it below." data-ta="நீங்கள் தற்காலிக கடவுச்சொல் (1234) பயன்படுத்துகிறீர்கள். கீழே மாற்றவும்.">You are using the temporary password (1234). Please change it below.</div>
+
+      <!-- 1. Business details -->
+      <section class="sec">
+        <h2 data-en="1. Business details" data-ta="1. தொழில் விவரங்கள்">1. Business details</h2>
+        <div class="flex flex-col sm:flex-row gap-4 mb-4">
+          <div class="shrink-0">
+            <span class="lbl" data-en="Logo" data-ta="லோகோ">Logo</span>
+            <label class="drop" style="width:120px; height:120px;">
+              <img id="logoPrev" alt="" class="hidden-x w-full h-full object-cover">
+              <span id="logoPick" class="px-2" data-en="🖼️ Upload logo" data-ta="🖼️ லோகோ பதிவேற்று">🖼️ Upload logo</span>
+              <input id="logoFile" type="file" accept="image/*" class="hidden-x">
+            </label>
+            <button id="logoRemove" type="button" onclick="removeLogo()" class="hidden-x text-[11px] font-bold underline mt-1" data-en="Remove logo" data-ta="லோகோவை நீக்கு">Remove logo</button>
+          </div>
+          <div class="flex-1 grid grid-cols-1 gap-3">
+            <div>
+              <label class="lbl req" data-en="Vendor name" data-ta="வெண்டர் பெயர்">Vendor name</label>
+              <input id="fName" type="text" maxlength="80" class="inp">
+            </div>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="lbl req" data-en="Categories (select all services you offer)" data-ta="பிரிவுகள் (நீங்கள் வழங்கும் அனைத்து சேவைகளையும் தேர்வு செய்யுங்கள்)">Categories (select all services you offer)</label>
+          <div id="catList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" data-en="Email" data-ta="மின்னஞ்சல்">Email</label>
+            <input id="fEmail" type="email" class="inp" placeholder="name@example.com">
+          </div>
+          <div>
+            <span class="lbl" data-en="Office available?" data-ta="அலுவலகம் உள்ளதா?">Office available?</span>
+            <div class="flex gap-2">
+              <label class="chip flex-1"><input type="radio" name="office" value="yes"> <span data-en="Yes" data-ta="ஆம்">Yes</span></label>
+              <label class="chip flex-1"><input type="radio" name="office" value="no"> <span data-en="No" data-ta="இல்லை">No</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <label class="lbl" data-en="Address" data-ta="முகவரி">Address</label>
+          <textarea id="fAddress" class="inp" maxlength="300"></textarea>
+        </div>
+      </section>
+
+      <!-- 2. Contact -->
+      <section class="sec">
+        <h2 data-en="2. Contact & social links" data-ta="2. தொடர்பு & சமூக வலைத்தள இணைப்புகள்">2. Contact & social links</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="lbl req" data-en="Phone" data-ta="தொலைபேசி">Phone</label>
+            <input id="fPhone" type="tel" inputmode="numeric" maxlength="10" class="inp" placeholder="10-digit number">
+          </div>
+          <div>
+            <label class="lbl" data-en="WhatsApp" data-ta="வாட்ஸ்அப்">WhatsApp</label>
+            <input id="fWa" type="tel" inputmode="numeric" maxlength="10" class="inp" placeholder="10-digit number">
+            <label class="flex items-center gap-2 text-[11px] font-bold mt-1.5 cursor-pointer"><input id="fWaSame" type="checkbox" style="accent-color:var(--kumkum);"> <span data-en="Same as phone" data-ta="தொலைபேசி எண்ணே">Same as phone</span></label>
+          </div>
+          <div>
+            <label class="lbl" data-en="Instagram ID" data-ta="இன்ஸ்டாகிராம் ஐடி">Instagram ID</label>
+            <input id="fInsta" type="text" class="inp" placeholder="@yourhandle">
+          </div>
+          <div>
+            <label class="lbl" data-en="Facebook" data-ta="பேஸ்புக்">Facebook</label>
+            <input id="fFb" type="url" class="inp" placeholder="https://facebook.com/yourpage">
+          </div>
+          <div>
+            <label class="lbl" data-en="Website" data-ta="இணையதளம்">Website</label>
+            <input id="fWeb" type="url" class="inp" placeholder="https://">
+          </div>
+          <div>
+            <label class="lbl" data-en="Other link" data-ta="மற்ற இணைப்பு">Other link</label>
+            <input id="fOther" type="url" class="inp" placeholder="https://">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Service area -->
+      <section class="sec">
+        <h2 data-en="3. Service area" data-ta="3. சேவைப் பகுதி">3. Service area</h2>
+        <span class="lbl" data-en="Block" data-ta="ஒன்றியம்">Block</span>
+        <label class="chip mb-2" style="background:var(--cream-2);"><input id="allBlocks" type="checkbox"> <span data-en="All blocks" data-ta="அனைத்து ஒன்றியங்கள்">All blocks</span></label>
+        <div id="blockList" class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4"></div>
+        <label class="lbl" data-en="Pincodes (separate with commas)" data-ta="பின்கோடுகள் (காற்புள்ளியால் பிரிக்கவும்)">Pincodes (separate with commas)</label>
+        <input id="fPins" type="text" class="inp" placeholder="629175, 629302">
+      </section>
+
+      <!-- 4. Photos -->
+      <section class="sec">
+        <h2 data-en="4. Photos" data-ta="4. புகைப்படங்கள்">4. Photos</h2>
+        <div id="photoGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 mb-3"></div>
+        <label class="btn btn-ghost">
+          <span data-en="📷 Upload photos" data-ta="📷 புகைப்படங்களைப் பதிவேற்று">📷 Upload photos</span>
+          <input id="photoFile" type="file" accept="image/*" multiple class="hidden-x">
+        </label>
+      </section>
+
+      <!-- 5. Products -->
+      <section class="sec">
+        <h2 data-en="5. Products / services" data-ta="5. பொருட்கள் / சேவைகள்">5. Products / services</h2>
+        <div id="productList" class="flex flex-col gap-3 mb-4"></div>
+        <button type="button" onclick="addProductRow()" class="flex items-center gap-3" aria-label="Add product">
+          <span class="plus">+</span>
+          <span class="text-sm font-bold" data-en="Add another product" data-ta="மேலும் ஒரு பொருள் சேர்">Add another product</span>
+        </button>
+      </section>
+
+      <!-- Save -->
+      <div id="formMsg" class="text-sm font-bold mb-3" style="min-height:20px;"></div>
+      <div class="flex flex-wrap gap-2 mb-10">
+        <button onclick="saveProfile()" class="btn btn-primary" data-en="💾 Save details" data-ta="💾 விவரங்களைச் சேமி">💾 Save details</button>
+        <button onclick="downloadJson()" class="btn btn-ghost" data-en="⬇ Download JSON" data-ta="⬇ JSON பதிவிறக்கு">⬇ Download JSON</button>
+        <button onclick="copyJson()" class="btn btn-ghost" data-en="📋 Copy JSON" data-ta="📋 JSON நகலெடு">📋 Copy JSON</button>
+      </div>
+
+      <!-- Change password -->
+      <section class="sec">
+        <h2 data-en="Change password" data-ta="கடவுச்சொல்லை மாற்று">Change password</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <div><label class="lbl" data-en="New password (min 4 characters)" data-ta="புதிய கடவுச்சொல் (குறைந்தது 4 எழுத்து)">New password (min 4 characters)</label><input id="newPwd" type="password" class="inp"></div>
+          <div><label class="lbl" data-en="Confirm password" data-ta="உறுதிசெய்">Confirm password</label><input id="newPwd2" type="password" class="inp"></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="changePwd()" class="btn btn-ghost" data-en="Update password" data-ta="கடவுச்சொல்லைப் புதுப்பி">Update password</button>
+          <span id="pwdMsg" class="text-xs font-bold" style="color:var(--kumkum);"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer style="background:var(--ink);">
+    <div class="partylights-strip" style="background-color:var(--ink);"></div>
+    <div class="py-5 text-center text-xs" style="color:#B9B39C;">&copy; 2026 Kumarify.in &middot; Vendor Portal</div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+  /* ---- Cloud connection: fill these after running supabase-setup.sql ---- */
+  const SUPABASE_URL = 'https://lovnytfmufcvygubdfrg.supabase.co';
+  const SUPABASE_ANON_KEY = '';  // "anon public" key
+  const sb = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  const cloud = !!sb;            // false = demo mode (saves in this browser only)
+  const authPwd = p => p + '#kumarify';              // pads short passwords like 1234 for the auth service
+  const emailFor = ph => ph + '@vendors.kumarify.in'; // mobile number is the login ID
+  let uid = null, needPwdChange = false;
+
+  const TEMP_PWD = '1234';
+
+  const BLOCKS = [
+    ['Agasteeswaram','அகஸ்தீஸ்வரம்'], ['Thovalai','தோவாளை'], ['Rajakamangalam','ராஜாக்கமங்கலம்'],
+    ['Kurunthencode','குருந்தன்கோடு'], ['Thuckalay','தக்கலை'], ['Thiruvattar','திருவட்டாறு'],
+    ['Killiyur','கிள்ளியூர்'], ['Munchirai','முஞ்சிறை'], ['Melpuram','மேல்புறம்']
+  ];
+  // [slug, emoji, English, Tamil] - slugs must match the category cards on the main site
+  const CATS = [
+    ['banana','🌴','Banana tree, ulathi, nungu, tender coconut','வாழைமரம், உலத்தி, நுங்கு, இளநீர்'],
+    ['car-rental','🚗','Car / van / bus rentals','கார்/வேன்/பஸ் வாடகை'],
+    ['tiffin-batter','🥞','Chappathi, appam, parotta, pathri, idiyappan dosa/idli batter makers','சப்பாத்தி, அப்பம், பரோட்டா, பத்திரி, இடியாப்பம் தோசை/இட்லி மாவு செய்பவர்கள்'],
+    ['catering','🍲','Cooking and catering services','சமையல் மற்றும் கேட்டரிங் சேவைகள்'],
+    ['decoration','🎉','Decoration and plate maker','டெக்கரேஷன் மற்றும் பிளேட் மேக்கர்'],
+    ['dj-dance-teddy','🧸','DJ, dance & teddy rent','DJ, டான்ஸ் மற்றும் டெடி ரென்ட்'],
+    ['event-planner','📋','Event planner','ஈவென்ட் பிளானர்'],
+    ['florist','💐','Flower shop / Florist','பூ கடை'],
+    ['gift-shop','🎁','Gift shops','கிஃப்ட் ஷாப்'],
+    ['halls','🏛️','Halls / Mandapam','மண்டபம் / ஹால்'],
+    ['icecream-cake','🎂','Ice cream seller & cake shop','ஐஸ்கிரீம் விற்பனையாளர் & கேக் ஷாப்'],
+    ['invitation-flex','🖨️','invitation /flex','அழைப்பிதழ் / பிளெக்ஸ்'],
+    ['lights-sounds','💡','Lights and sounds','லைட்ஸ் மற்றும் சவுண்ட்ஸ்'],
+    ['makeup-mehandi','💄','Makeup artist / mehandi / plate decors','மேக்கப் ஆர்ட்டிஸ்ட் / மெஹந்தி / தட்டு அலங்காரம்'],
+    ['orchestra','🎸','Orchestra','லைவ் மியூசிக் / ஆர்கெஸ்ட்ரா'],
+    ['panthal-vessels','⛺','Panthal and vessel rent','பந்தல் மற்றும் பாத்திர வாடகை'],
+    ['photography','📸','Photography','போட்டோகிராபி'],
+    ['snack-makers','🍿','Popcorn, tea, vada, sugar candy maker','பாப்கார்ன், டீ, வடை, சுகர் கேண்டி மேக்கர்'],
+    ['others','✨','Others','மற்றவை']
+  ];
+  // Profiles saved earlier stored a single category by position in the old list
+  const OLD_CAT_ORDER = ['banana','car-rental','tiffin-batter','catering','decoration','dj-dance-teddy','florist','gift-shop','halls','icecream-cake','invitation-flex','lights-sounds','makeup-mehandi','orchestra','panthal-vessels','photography','others'];
+
+  let lang = 'en';
+  let phoneKey = null;           // logged-in vendor's mobile number
+  let state = { logo:'', photos:[], products:[] };
+
+  const $ = id => document.getElementById(id);
+  const t = (en, ta) => lang === 'ta' ? ta : en;
+  const storeKey = p => 'kum_vp_' + p;
+
+  /* ---------- Images ---------- */
+  function resizeImage(file, max, q) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', q));
+        };
+        img.onerror = reject; img.src = r.result;
+      };
+      r.onerror = reject; r.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- Language ---------- */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(el => { el.textContent = lang === 'ta' ? el.dataset.ta : el.dataset.en; });
+    document.querySelectorAll('[data-phen]').forEach(el => { el.placeholder = lang === 'ta' ? el.dataset.phta : el.dataset.phen; });
+    $('langBtn').textContent = lang === 'en' ? 'தமிழ் / EN' : 'English / தமிழ்';
+    buildCategories(); buildBlocks(); renderPhotos(); renderProducts();
+  }
+  function toggleLang() {
+    // keep current values of dynamic controls across the rebuild
+    const checked = [...document.querySelectorAll('.blk:checked')].map(b => b.value);
+    lang = lang === 'en' ? 'ta' : 'en';
+    applyLang();
+    document.querySelectorAll('.blk').forEach(b => { b.checked = checked.includes(b.value); });
+  }
+
+  function buildCategories() {
+    const checked = [...document.querySelectorAll('.cat:checked')].map(c => c.value);
+    $('catList').innerHTML = CATS.map(c =>
+      '<label class="chip"><input class="cat" type="checkbox" value="' + c[0] + '"> <span>' + c[1] + ' ' + (lang === 'ta' ? c[3] : c[2]) + '</span></label>').join('');
+    document.querySelectorAll('.cat').forEach(cb => { cb.checked = checked.includes(cb.value); });
+  }
+  function buildBlocks() {
+    $('blockList').innerHTML = BLOCKS.map((b, i) =>
+      '<label class="chip"><input class="blk" type="checkbox" value="' + b[0] + '"> <span>' + (i + 1) + '. ' + (lang === 'ta' ? b[1] : b[0]) + '</span></label>').join('');
+    document.querySelectorAll('.blk').forEach(cb => cb.addEventListener('change', syncAllBlocks));
+  }
+  function syncAllBlocks() {
+    const all = document.querySelectorAll('.blk');
+    $('allBlocks').checked = [...all].every(b => b.checked);
+  }
+
+  /* ---------- Photos & products ---------- */
+  function renderPhotos() {
+    $('photoGrid').innerHTML = state.photos.map((src, i) =>
+      '<div class="thumb"><img alt="" src="' + src + '"><button type="button" class="x" data-del-photo="' + i + '" aria-label="Remove">✕</button></div>').join('');
+  }
+
+  function renderProducts() {
+    const box = $('productList');
+    box.innerHTML = '';
+    state.products.forEach((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'prow flex flex-col sm:flex-row gap-3 items-start';
+      row.innerHTML =
+        '<label class="drop shrink-0" style="width:88px; height:88px;">' +
+          (p.img ? '<img alt="" class="w-full h-full object-cover" src="' + p.img + '">' : '<span class="px-1">📷 ' + t('Photo', 'படம்') + '</span>') +
+          '<input type="file" accept="image/*" class="hidden-x" data-pimg="' + i + '">' +
+        '</label>' +
+        '<div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">' +
+          '<div><span class="lbl">' + t('Product name', 'பொருள் பெயர்') + '</span><input type="text" maxlength="60" class="inp" data-pf="name" data-i="' + i + '"></div>' +
+          '<div><span class="lbl">' + t('Rate (₹)', 'விலை (₹)') + '</span><input type="number" min="0" inputmode="numeric" class="inp" data-pf="rate" data-i="' + i + '"></div>' +
+        '</div>' +
+        '<button type="button" class="text-xs font-bold underline self-center" style="color:var(--kumkum);" data-del-prod="' + i + '">' + t('Remove', 'நீக்கு') + '</button>';
+      row.querySelector('[data-pf="name"]').value = p.name || '';
+      row.querySelector('[data-pf="rate"]').value = p.rate ?? '';
+      box.appendChild(row);
+    });
+  }
+  function addProductRow() { state.products.push({ name:'', rate:'', img:'' }); renderProducts(); }
+
+  /* ---------- Login / session ---------- */
+  async function login() {
+    const phone = $('loginPhone').value.replace(/\D/g, ''), pwd = $('loginPwd').value;
+    const msg = $('loginMsg');
+    if (phone.length !== 10) { msg.textContent = t('Enter a valid 10-digit mobile number.', 'சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடுங்கள்.'); return; }
+    if (cloud) return cloudLogin(phone, pwd);
+    let raw = null; try { raw = localStorage.getItem(storeKey(phone)); } catch (e) {}
+    if (raw) {
+      let p; try { p = JSON.parse(raw); } catch (e) { p = {}; }
+      if ((p.password || TEMP_PWD) !== pwd) { msg.textContent = t('Wrong password.', 'தவறான கடவுச்சொல்.'); return; }
+    } else if (pwd !== TEMP_PWD) {
+      msg.textContent = t('New vendors: use the temporary password 1234.', 'புதிய வெண்டர்கள்: தற்காலிக கடவுச்சொல் 1234 பயன்படுத்தவும்.'); return;
+    }
+    msg.textContent = '';
+    try { sessionStorage.setItem('kum_vp_session', phone); } catch (e) {}
+    openPortal(phone);
+  }
+
+  async function cloudLogin(phone, pwd) {
+    const msg = $('loginMsg');
+    msg.textContent = t('Logging in…', 'உள்நுழைகிறது…');
+    let { data, error } = await sb.auth.signInWithPassword({ email: emailFor(phone), password: authPwd(pwd) });
+    if (error) {
+      if (pwd !== TEMP_PWD) { msg.textContent = t('Wrong password. (New vendors: use 1234)', 'தவறான கடவுச்சொல். (புதியவர்கள்: 1234)'); return; }
+      const r = await sb.auth.signUp({ email: emailFor(phone), password: authPwd(pwd), options: { data: { temp_pwd: true } } });
+      if (r.error || !r.data.session) {
+        msg.textContent = (r.error && /registered/i.test(r.error.message))
+          ? t('Wrong password.', 'தவறான கடவுச்சொல்.')
+          : t('Could not create the account. Check the Supabase setup.', 'கணக்கை உருவாக்க முடியவில்லை. Supabase அமைப்பைச் சரிபார்க்கவும்.');
+        return;
+      }
+      data = r.data;
+    }
+    msg.textContent = '';
+    await openCloudPortal(data.session.user, phone);
+  }
+
+  async function openCloudPortal(user, phone) {
+    uid = user.id;
+    const temp = !!(user.user_metadata && user.user_metadata.temp_pwd);
+    const { data: row } = await sb.from('vendors').select('data').eq('id', uid).maybeSingle();
+    openPortal(phone, row ? row.data : {}, temp);
+  }
+
+  async function logout() {
+    if (cloud) { try { await sb.auth.signOut(); } catch (e) {} uid = null; }
+    else { try { sessionStorage.removeItem('kum_vp_session'); } catch (e) {} }
+    phoneKey = null;
+    $('portalView').classList.add('hidden-x'); $('logoutBtn').classList.add('hidden-x');
+    $('loginView').classList.remove('hidden-x');
+    $('loginPwd').value = '';
+  }
+
+  function getStored(phone) { try { return JSON.parse(localStorage.getItem(storeKey(phone)) || 'null'); } catch (e) { return null; } }
+
+  function openPortal(phone, prof, temp) {
+    phoneKey = phone;
+    $('loginView').classList.add('hidden-x'); $('portalView').classList.remove('hidden-x'); $('logoutBtn').classList.remove('hidden-x');
+    const p = prof || getStored(phone) || {};
+    const tempFlag = temp !== undefined ? temp : ((p.password || TEMP_PWD) === TEMP_PWD);
+    needPwdChange = tempFlag;
+    $('demoBanner').classList.toggle('hidden-x', cloud); $('liveBanner').classList.toggle('hidden-x', !cloud);
+    state = { logo: p.logo || '', photos: p.photos || [], products: (p.products && p.products.length) ? p.products.map(x => ({ name:x.name, rate:x.rate, img:x.img })) : [{ name:'', rate:'', img:'' }] };
+
+    $('fName').value = p.name || '';
+    const cats = p.categories || (typeof p.category === 'number' && OLD_CAT_ORDER[p.category] ? [OLD_CAT_ORDER[p.category]] : []);
+    document.querySelectorAll('.cat').forEach(c => { c.checked = cats.includes(c.value); });
+    $('fEmail').value = p.email || '';
+    $('fAddress').value = p.address || '';
+    $('fPhone').value = p.phone || phone;
+    $('fWa').value = p.whatsapp || ''; $('fWaSame').checked = !!p.waSame; syncWa();
+    $('fInsta').value = p.instagram ? '@' + p.instagram : '';
+    $('fFb').value = p.facebook || ''; $('fWeb').value = p.website || ''; $('fOther').value = p.otherLink || '';
+    $('fPins').value = (p.pincodes || []).join(', ');
+    document.querySelectorAll('input[name="office"]').forEach(r => { r.checked = (r.value === p.office); });
+    const sel = p.blocks || [];
+    document.querySelectorAll('.blk').forEach(b => { b.checked = sel.includes(b.value); });
+    syncAllBlocks();
+    setLogo(state.logo);
+    renderPhotos(); renderProducts();
+    $('tempPwdNote').classList.toggle('hidden-x', !tempFlag);
+    $('formMsg').textContent = '';
+    window.scrollTo({ top: 0 });
+  }
+
+  function setLogo(src) {
+    state.logo = src || '';
+    $('logoPrev').src = state.logo;
+    $('logoPrev').classList.toggle('hidden-x', !state.logo);
+    $('logoPick').classList.toggle('hidden-x', !!state.logo);
+    $('logoRemove').classList.toggle('hidden-x', !state.logo);
+  }
+  function removeLogo() { setLogo(''); $('logoFile').value = ''; }
+  function syncWa() { const same = $('fWaSame').checked; $('fWa').disabled = same; if (same) $('fWa').value = $('fPhone').value; }
+
+  /* ---------- Collect / validate / save ---------- */
+  function collect() {
+    const digits = v => v.replace(/\D/g, '');
+    const blocks = [...document.querySelectorAll('.blk:checked')].map(b => b.value);
+    const office = (document.querySelector('input[name="office"]:checked') || {}).value || '';
+    const waSame = $('fWaSame').checked;
+    return {
+      name: $('fName').value.trim(),
+      categories: [...document.querySelectorAll('.cat:checked')].map(c => c.value),
+      logo: state.logo,
+      email: $('fEmail').value.trim(),
+      address: $('fAddress').value.trim(),
+      phone: digits($('fPhone').value),
+      whatsapp: waSame ? digits($('fPhone').value) : digits($('fWa').value),
+      waSame,
+      instagram: $('fInsta').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/\/$/, ''),
+      facebook: $('fFb').value.trim(), website: $('fWeb').value.trim(), otherLink: $('fOther').value.trim(),
+      blocks, allBlocks: blocks.length === BLOCKS.length,
+      pincodes: $('fPins').value.split(/[\s,;]+/).filter(Boolean),
+      office,
+      photos: state.photos,
+      products: state.products.filter(p => p.name.trim() || p.img || p.rate !== '').map(p => ({ name:p.name.trim(), rate: p.rate === '' ? null : Number(p.rate), img:p.img }))
+    };
+  }
+
+  function validate(d) {
+    if (!d.name) return t('Please enter the vendor name.', 'வெண்டர் பெயரை உள்ளிடுங்கள்.');
+    if (!d.categories.length) return t('Please select at least one category.', 'குறைந்தது ஒரு பிரிவைத் தேர்வு செய்யுங்கள்.');
+    if (d.phone.length !== 10) return t('Enter a valid 10-digit phone number.', 'சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடுங்கள்.');
+    if (d.whatsapp && d.whatsapp.length !== 10) return t('WhatsApp number must be 10 digits.', 'வாட்ஸ்அப் எண் 10 இலக்கமாக இருக்க வேண்டும்.');
+    if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) return t('Enter a valid email address.', 'சரியான மின்னஞ்சலை உள்ளிடுங்கள்.');
+    if (d.pincodes.some(c => !/^\d{6}$/.test(c))) return t('Each pincode must be 6 digits.', 'ஒவ்வொரு பின்கோடும் 6 இலக்கமாக இருக்க வேண்டும்.');
+    if (d.products.some(p => !p.name)) return t('Give every product a name (or remove the empty row).', 'ஒவ்வொரு பொருளுக்கும் பெயர் கொடுங்கள் (அல்லது வெற்று வரிசையை நீக்குங்கள்).');
+    return '';
+  }
+
+  function say(el, text, ok) { el.textContent = text; el.style.color = ok ? '#15803D' : 'var(--kumkum)'; }
+
+  async function uploadImg(src) {
+    if (!src || !src.startsWith('data:')) return src;          // already a URL
+    const blob = await (await fetch(src)).blob();
+    const path = uid + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+    const { error } = await sb.storage.from('vendor-media').upload(path, blob, { contentType: 'image/jpeg' });
+    if (error) throw error;
+    return sb.storage.from('vendor-media').getPublicUrl(path).data.publicUrl;
+  }
+
+  async function saveProfile() {
+    let d = collect(); const err = validate(d);
+    if (err) { say($('formMsg'), err, false); return; }
+
+    if (cloud) {
+      if (needPwdChange) { say($('formMsg'), t('Please change your temporary password first (see "Change password" below).', 'முதலில் தற்காலிக கடவுச்சொல்லை மாற்றுங்கள் (கீழே "கடவுச்சொல்லை மாற்று").'), false); return; }
+      say($('formMsg'), t('Uploading… please wait.', 'பதிவேற்றுகிறது… காத்திருக்கவும்.'), true);
+      try {
+        state.logo = await uploadImg(state.logo);
+        for (let i = 0; i < state.photos.length; i++) state.photos[i] = await uploadImg(state.photos[i]);
+        for (const pr of state.products) pr.img = await uploadImg(pr.img);
+        setLogo(state.logo); renderPhotos(); renderProducts();
+        d = collect();
+        const { error } = await sb.from('vendors').upsert({ id: uid, data: d, updated_at: new Date().toISOString() });
+        if (error) throw error;
+        say($('formMsg'), t('✔ Saved and published on Kumarify.', '✔ சேமிக்கப்பட்டு Kumarify-ல் வெளியிடப்பட்டது.'), true);
+      } catch (e) {
+        say($('formMsg'), t('Could not save: ', 'சேமிக்க முடியவில்லை: ') + (e.message || e), false);
+      }
+      return;
+    }
+
+    const old = getStored(phoneKey) || {};
+    const profile = Object.assign({}, old, d, { password: old.password || TEMP_PWD, updatedAt: new Date().toISOString() });
+    try { localStorage.setItem(storeKey(phoneKey), JSON.stringify(profile)); }
+    catch (e) { say($('formMsg'), t('Storage is full. Remove some photos and try again.', 'இடம் நிரம்பிவிட்டது. சில படங்களை நீக்கி மீண்டும் முயலுங்கள்.'), false); return; }
+    say($('formMsg'), t('✔ Details saved.', '✔ விவரங்கள் சேமிக்கப்பட்டன.'), true);
+  }
+
+  /* Shape matches the main site's vendor data (+ extra fields) */
+  function exportData() {
+    const d = collect(), prices = d.products.map(p => p.rate).filter(r => r != null);
+    const out = Object.assign({}, d);
+    delete out.waSame;
+    out.categoryNames = d.categories.map(slug => CATS.find(c => c[0] === slug)[2]);
+    out.phone = d.phone ? '91' + d.phone : '';
+    out.whatsapp = d.whatsapp ? '91' + d.whatsapp : '';
+    out.office = d.office === 'yes';
+    out.price = prices.length ? Math.min(...prices) : null;
+    out.gallery = d.products.map(p => ({ img:p.img, name:p.name, price:p.rate }));
+    return out;
+  }
+  function downloadJson() {
+    const err = validate(collect());
+    if (err) { say($('formMsg'), err, false); return; }
+    const data = exportData();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' }));
+    a.download = 'vendor-' + phoneKey + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  async function copyJson() {
+    const err = validate(collect());
+    if (err) { say($('formMsg'), err, false); return; }
+    try { await navigator.clipboard.writeText(JSON.stringify(exportData(), null, 2)); say($('formMsg'), t('✔ Copied to clipboard.', '✔ நகலெடுக்கப்பட்டது.'), true); }
+    catch (e) { say($('formMsg'), t('Copy failed. Use Download JSON instead.', 'நகலெடுக்க முடியவில்லை. Download JSON பயன்படுத்தவும்.'), false); }
+  }
+
+  async function changePwd() {
+    const a = $('newPwd').value, b = $('newPwd2').value, m = $('pwdMsg');
+    if (a.length < 4) { say(m, t('Minimum 4 characters.', 'குறைந்தது 4 எழுத்துகள்.'), false); return; }
+    if (a === TEMP_PWD) { say(m, t('Choose a different password.', 'வேறு கடவுச்சொல்லைத் தேர்வு செய்யுங்கள்.'), false); return; }
+    if (a !== b) { say(m, t('Passwords do not match.', 'கடவுச்சொற்கள் பொருந்தவில்லை.'), false); return; }
+    if (cloud) {
+      const { error } = await sb.auth.updateUser({ password: authPwd(a), data: { temp_pwd: false } });
+      if (error) { say(m, t('Could not update: ', 'புதுப்பிக்க முடியவில்லை: ') + error.message, false); return; }
+    } else {
+      const p = getStored(phoneKey) || {};
+      p.password = a;
+      try { localStorage.setItem(storeKey(phoneKey), JSON.stringify(p)); } catch (e) { say(m, t('Could not save.', 'சேமிக்க முடியவில்லை.'), false); return; }
+    }
+    needPwdChange = false;
+    $('newPwd').value = ''; $('newPwd2').value = '';
+    $('tempPwdNote').classList.add('hidden-x');
+    say(m, t('✔ Password updated.', '✔ கடவுச்சொல் புதுப்பிக்கப்பட்டது.'), true);
+  }
+
+  /* ---------- Wire up ---------- */
+  $('allBlocks').addEventListener('change', e => { document.querySelectorAll('.blk').forEach(b => { b.checked = e.target.checked; }); });
+  $('fWaSame').addEventListener('change', syncWa);
+  $('fPhone').addEventListener('input', () => { if ($('fWaSame').checked) syncWa(); });
+
+  $('logoFile').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { setLogo(await resizeImage(f, 320, 0.8)); } catch (err) { say($('formMsg'), t('Could not read this image.', 'இந்த படத்தைப் படிக்க முடியவில்லை.'), false); }
+  });
+  $('photoFile').addEventListener('change', async e => {
+    for (const f of e.target.files) {
+      try { state.photos.push(await resizeImage(f, 800, 0.7)); } catch (err) {}
+    }
+    e.target.value = ''; renderPhotos();
+  });
+
+  document.addEventListener('click', e => {
+    const dp = e.target.closest('[data-del-photo]');
+    if (dp) { state.photos.splice(Number(dp.dataset.delPhoto), 1); renderPhotos(); return; }
+    const dr = e.target.closest('[data-del-prod]');
+    if (dr) {
+      state.products.splice(Number(dr.dataset.delProd), 1);
+      if (!state.products.length) state.products.push({ name:'', rate:'', img:'' });
+      renderProducts();
+    }
+  });
+  $('productList').addEventListener('input', e => {
+    const f = e.target.dataset.pf; if (!f) return;
+    state.products[Number(e.target.dataset.i)][f] = e.target.value;
+  });
+  $('productList').addEventListener('change', async e => {
+    if (e.target.dataset.pimg === undefined) return;
+    const file = e.target.files[0]; if (!file) return;
+    try { state.products[Number(e.target.dataset.pimg)].img = await resizeImage(file, 700, 0.75); renderProducts(); }
+    catch (err) { say($('formMsg'), t('Could not read this image.', 'இந்த படத்தைப் படிக்க முடியவில்லை.'), false); }
+  });
+
+  applyLang();
+  (async () => {
+    if (cloud) {
+      const { data } = await sb.auth.getSession();
+      if (data.session) openCloudPortal(data.session.user, (data.session.user.email || '').split('@')[0]);
+    } else {
+      try { const s = sessionStorage.getItem('kum_vp_session'); if (s) openPortal(s); } catch (e) {}
+    }
+  })();
+</script>
+</body>
+</html>
