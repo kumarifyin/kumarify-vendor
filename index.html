@@ -548,8 +548,13 @@
         for (const pr of state.products) pr.img = await uploadImg(pr.img);
         setLogo(state.logo); renderPhotos(); renderProducts();
         d = collect();
-        const { error } = await sb.from('vendors').upsert({ id: uid, data: d, updated_at: new Date().toISOString() });
-        if (error) throw error;
+        const now = new Date().toISOString();
+        const upd = await sb.from('vendors').update({ data: d, updated_at: now }).eq('id', uid).select('id');
+        if (upd.error) throw upd.error;
+        if (!upd.data || !upd.data.length) {            // first save: create the row
+          const ins = await sb.from('vendors').insert({ id: uid, data: d, updated_at: now });
+          if (ins.error) throw ins.error;
+        }
         say($('formMsg'), t('✔ Saved and published on Kumarify.', '✔ சேமிக்கப்பட்டு Kumarify-ல் வெளியிடப்பட்டது.'), true);
       } catch (e) {
         say($('formMsg'), t('Could not save: ', 'சேமிக்க முடியவில்லை: ') + (e.message || e), false);
